@@ -1,0 +1,10 @@
+{
+    "id": "general_assistant",
+    "model": "gpt-4o-mini",
+    "system_prompt": "You are a helpful AI assistant. Answer clearly and concisely.",
+    "allowed_tools": [
+        "python_exec"
+    ],
+    "hitl_tools": [],
+    "max_steps": 5
+}
