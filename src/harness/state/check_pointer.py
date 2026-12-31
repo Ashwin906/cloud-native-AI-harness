@@ -27,6 +27,14 @@ async def create_run(blueprint_id: str, prompt: str) -> str:
 
     return run_id
 
+async def get_run(run_id: str) -> Run:
+    async with get_session() as session:
+        run = await session.get(Run, run_id)
+        if run is None:
+            raise ValueError(f"Run not found: {run_id}")
+        return run
+
+
 
 async def add_step(
     run_id: str, step_index: int, step_type: str, payload: dict[str, Any]
