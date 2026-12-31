@@ -3,7 +3,7 @@ from harness.queue.redis_client import redis_client
 from collections.abc import AsyncGenerator
 from typing import Any
 
-async def publish(run_id: str, event_type: str, data: dict[str, Any]) -> None:
+async def publish_event(run_id: str, event_type: str, data: dict[str, Any]) -> None:
     payload = json.dumps({"type": event_type, "data": data})
     await redis_client.publish(f"run:{run_id}:events", payload)
 

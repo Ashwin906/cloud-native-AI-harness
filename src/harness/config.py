@@ -1,8 +1,14 @@
+import os
+from dotenv import load_dotenv
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+load_dotenv()
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 ENV_PATH = BASE_DIR / ".env"
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
 
 class Settings(BaseSettings):
     database_url :str
@@ -16,3 +22,5 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
+if not GROQ_API_KEY:
+    raise ValueError("GROQ_API_KEY is missing. Check your .env file.")
